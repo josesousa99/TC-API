@@ -12,7 +12,7 @@
         /// <summary>
         /// Name of Category
         /// </summary>
-        public string Category {  get; set; }
+        public string Name {  get; set; }
 
         /* ************************************************************************** 
          * Relationships
