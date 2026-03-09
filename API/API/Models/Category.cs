@@ -1,5 +1,8 @@
 ﻿namespace API.Models
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public class Category
     {
         public int Id { get; set; }
