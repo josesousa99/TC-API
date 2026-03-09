@@ -1,4 +1,6 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Runtime.CompilerServices;
 
 namespace API.Models
 {
@@ -10,6 +12,7 @@ namespace API.Models
         /// <summary>
         /// PK
         /// </summary>
+        [Key]
         public int Id { get; set; }
         /// <summary>
         /// Name of the photo
@@ -31,5 +34,18 @@ namespace API.Models
         /// The price a user must pay to purchse the photo
         /// </summary>
         public decimal Price { get; set; }
+
+        /* ************************************************************************** 
+         * Relationships
+         */
+        /// <summary>
+        /// FK to Category of Photo
+        /// </summary>
+        [ForeignKey(nameof(Category))]
+        public int CategoryFK { get; set; }
+        /// <summary>
+        /// FK to Category of Photo
+        /// </summary>
+        public Category Category { get; set; } 
     }
 }
