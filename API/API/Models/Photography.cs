@@ -17,15 +17,20 @@ namespace API.Models
         /// <summary>
         /// Name of the photo
         /// </summary>
-        public string Title { get; set; }
+        [StringLength(50)]
+        [Required(ErrorMessage = "O {0} é obrigatório")]
+        [Display(Name = "Título")]
+        public string Title { get; set; } = string.Empty;
         /// <summary>
         /// Some description of the photo
         /// </summary>
-        public string Description { get; set; }
+        [StringLength(200)]
+        public string? Description { get; set; }
         /// <summary>
         /// name of the file that we use to store the photo's file in disk
         /// </summary>
-        public string File {  get; set; }
+        [StringLength(40)]
+        public string File { get; set; } = "";
         /// <summary>
         /// Date of the photo
         /// </summary>
@@ -46,6 +51,11 @@ namespace API.Models
         /// <summary>
         /// FK to Category of Photo
         /// </summary>
-        public Category Category { get; set; } 
+        public Category Category { get; set; } = null!;
+
+        /* ************************************************************************** 
+         * Relationships M-N
+         */
+        public ICollection<Purchase> ListOfPurchases { get; set; } = [];
     }
 }

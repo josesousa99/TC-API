@@ -1,4 +1,6 @@
-﻿namespace API.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace API.Models
 {
     /// <summary>
     /// data reçated with a photo's category
@@ -12,7 +14,10 @@
         /// <summary>
         /// Name of Category
         /// </summary>
-        public string Name {  get; set; }
+        [StringLength(50)] //max length of the text
+        [Required(ErrorMessage = "O nome da categoria é obrigatório")] // error message
+        [Display(Name = "Nome da Categoria")] // name to show on screen
+        public string Name { get; set; } = "";
 
         /* ************************************************************************** 
          * Relationships
@@ -21,7 +26,7 @@
         /// <summary>
         /// List of photos that a category  has
         /// </summary>
-        public ICollection<Photography>ListOfPhotos { get; set; }
+        public ICollection<Photography> ListOfPhotos { get; set; } = [];
 
         /* ************************************************************************** 
          * Relationships M-N
