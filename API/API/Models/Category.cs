@@ -21,6 +21,11 @@
         /// <summary>
         /// List of photos that a category  has
         /// </summary>
-        public ICollection<Photography>ListOfPhotos { get; set; }   
+        public ICollection<Photography>ListOfPhotos { get; set; }
+
+        /* ************************************************************************** 
+         * Relationships M-N
+         */
+        public ICollection<Purchase> ListOfPurchases { get; set; }
     }
 }

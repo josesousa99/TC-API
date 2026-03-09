@@ -33,5 +33,14 @@
         /// Cellphone number of user
         /// </summary>
         public string CellPhone { get; set; }
+
+        /* ************************************************************************** 
+         * Relationships
+         */
+
+        /// <summary>
+        /// List of purchases a user makes
+        /// </summary>
+        public ICollection<Purchase>ListOfPurchases { get; set; }
     }
 }

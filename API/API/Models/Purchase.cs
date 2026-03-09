@@ -1,4 +1,6 @@
 ﻿using Mono.TextTemplating;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace API.Models
 {
@@ -10,6 +12,7 @@ namespace API.Models
         /// <summary>
         /// PK
         /// </summary>
+        [Key]
         public int Id { get; set; }
         /// <summary>
         /// Date of the purchase
@@ -19,6 +22,22 @@ namespace API.Models
         /// State of the purchase
         /// </summary>
         public State State { get; set; }
+
+        /* ************************************************************************** 
+         * Relationships 1-N
+         */
+
+        /// <summary>
+        /// FK to the buyer
+        /// </summary>
+        [ForeignKey(nameof(Buyer))]
+        public int BuyerFK { get; set; }
+        public MyUser Buyer { get; set; }
+
+        /* ************************************************************************** 
+         * Relationships M-N
+         */
+        public ICollection<Photography> ListOfPhotos { get; set; }
     }
 
     /// <summary>
